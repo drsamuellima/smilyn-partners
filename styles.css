@@ -121,10 +121,7 @@ h1 { margin: 0; font-size: clamp(3rem, 5.6vw, 5.4rem); font-weight: 800; line-he
 .ad-orb { position: absolute; border-radius: 50%; filter: blur(50px); opacity: .3; pointer-events: none; }
 .ad-orb--one { width: 180px; height: 180px; right: -40px; top: -40px; background: rgba(143, 134, 224, .16); }
 .ad-orb--two { width: 160px; height: 160px; left: -30px; bottom: -30px; background: rgba(201, 242, 125, .2); }
-.ad-brand { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; z-index: 3; color: var(--ink); transition: opacity var(--dur) var(--ease-out); }
-.ad-brand-mark { width: 28px; height: 28px; }
-.ad-brand-word, .ad-lockup-word { font-size: 1.25rem; font-weight: 800; letter-spacing: -.05em; color: var(--ink); }
-.ad-stage.is-scene-3 .ad-brand { opacity: 0; }
+.ad-lockup-word { font-size: 1.25rem; font-weight: 800; letter-spacing: -.05em; color: var(--ink); }
 .ad-copy { position: relative; min-height: 220px; z-index: 3; min-width: 0; }
 .ad-msg { position: absolute; inset: 0; opacity: 0; transform: translateY(10px); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
 .ad-stage.is-scene-1 .ad-msg--1, .ad-stage.is-scene-2 .ad-msg--2 { opacity: 1; transform: none; }
@@ -132,9 +129,9 @@ h1 { margin: 0; font-size: clamp(3rem, 5.6vw, 5.4rem); font-weight: 800; line-he
 .ad-headline { margin: 0; font-size: clamp(1.6rem, 2.5vw, 2.4rem); font-weight: 800; line-height: 1.08; letter-spacing: -.045em; max-width: 12ch; color: var(--ink); }
 .ad-headline span, .ad-endline span { color: var(--violet-deep); }
 .ad-sub { margin: 12px 0 0; font-size: .88rem; line-height: 1.6; color: var(--muted); max-width: 30ch; }
-.ad-count { margin-top: 16px; display: flex; align-items: baseline; gap: 10px; }
+.ad-count { margin-top: 16px; display: flex; align-items: center; gap: 10px; }
 .ad-count strong { font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 800; letter-spacing: -.06em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
-.ad-count span { font-size: .72rem; font-weight: 700; line-height: 1.35; color: var(--muted); }
+.ad-count span { min-width: 0; font-size: .72rem; font-weight: 700; line-height: 1.35; color: var(--muted); }
 .ad-cal { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; align-content: start; z-index: 2; min-width: 0; transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
 .ad-stage.is-scene-1 .ad-cal { opacity: .85; transform: scale(1); }
 .ad-stage.is-scene-2 .ad-cal { opacity: 1; transform: scale(1); }
@@ -574,7 +571,7 @@ body.modal-open { overflow: hidden; }
   .hero-grid { padding-top: 40px; padding-bottom: 44px; gap: 24px; }
   .hero-art--stage { max-width: 100%; }
   .ad-stage { grid-template-columns: 1fr; gap: 14px; min-height: 0; padding: 18px; }
-  .ad-copy { min-height: 170px; }
+   .ad-copy { min-height: 280px; }
   .ad-headline { max-width: 12ch; font-size: clamp(1.65rem, 7.2vw, 2.2rem); }
   .ad-sub { font-size: .84rem; max-width: 100%; }
   .ad-cal { grid-template-columns: repeat(2, 1fr); gap: 6px; }
