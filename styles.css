@@ -571,7 +571,7 @@ body.modal-open { overflow: hidden; }
   .hero-grid { padding-top: 40px; padding-bottom: 44px; gap: 24px; }
   .hero-art--stage { max-width: 100%; }
   .ad-stage { grid-template-columns: 1fr; gap: 14px; min-height: 0; padding: 18px; }
-   .ad-copy { min-height: 280px; }
+   .ad-copy { min-height: 220px; }
   .ad-headline { max-width: 12ch; font-size: clamp(1.65rem, 7.2vw, 2.2rem); }
   .ad-sub { font-size: .84rem; max-width: 100%; }
   .ad-cal { grid-template-columns: repeat(2, 1fr); gap: 6px; }
