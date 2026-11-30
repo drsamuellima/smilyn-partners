@@ -83,8 +83,8 @@
         </div>
 
         <div class="hero-art hero-art--stage">
-          <div class="hero-ad reveal" aria-label="Animated Smilyn partner ad">
-            <div class="ad-stage is-scene-1" id="hero-ad-stage">
+          <div class="hero-ad" aria-label="Illustrative clinic diary visual">
+            <div class="ad-stage is-scene-1">
               <div class="ad-orb ad-orb--one" aria-hidden="true"></div>
               <div class="ad-orb ad-orb--two" aria-hidden="true"></div>
               <div class="ad-copy">
@@ -103,7 +103,6 @@
                   </div>
                 </div>
               </div>
-              <div class="ad-cal" id="ad-cal" aria-hidden="true"></div>
               <div class="ad-end">
                 <div class="ad-lockup">
                   <svg class="brand-mark ad-lockup-mark" viewBox="0 0 64 64" aria-hidden="true">
@@ -117,29 +116,50 @@
                 </div>
                 <p class="ad-endline">Grow your dental patient list with <span>smilyn.</span></p>
               </div>
-              <div hidden aria-hidden="true">
-                <svg class="smile-arc" viewBox="0 0 600 600" role="presentation">
-                  <defs>
-                    <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c9f27d" /><stop offset="52%" stop-color="#8fe3c4" /><stop offset="100%" stop-color="#8f86e0" /></linearGradient>
-                    <linearGradient id="arcFade" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8f86e0" stop-opacity=".1" /><stop offset="50%" stop-color="#8fe3c4" stop-opacity=".6" /><stop offset="100%" stop-color="#c9f27d" stop-opacity=".1" /></linearGradient>
-                  </defs>
-                  <circle cx="300" cy="300" r="248" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1" />
-                  <circle cx="300" cy="300" r="200" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1" />
-                  <path class="arc-fade" d="M92 246 C92 172 142 126 196 126 C238 126 258 158 300 158 C342 158 362 126 404 126 C458 126 508 172 508 246 C508 388 418 482 300 482 C182 482 92 388 92 246Z" fill="none" stroke="url(#arcFade)" stroke-width="2" />
-                  <path class="arc-main" d="M118 268 C118 202 158 168 204 168 C244 168 262 198 300 198 C338 198 356 168 396 168 C442 168 482 202 482 268 C482 392 404 456 300 456 C196 456 118 392 118 268Z" fill="none" stroke="url(#arcGrad)" stroke-width="16" stroke-linecap="round" />
-                  <path class="arc-journey" d="M118 268 C118 202 158 168 204 168 C244 168 262 198 300 198 C338 198 356 168 396 168 C442 168 482 202 482 268 C482 392 404 456 300 456 C196 456 118 392 118 268Z" fill="none" stroke="url(#arcGrad)" stroke-width="28" stroke-linecap="round" />
-                  <path class="arc-head" d="M118 268 C118 202 158 168 204 168 C244 168 262 198 300 198 C338 198 356 168 396 168 C442 168 482 202 482 268 C482 392 404 456 300 456 C196 456 118 392 118 268Z" fill="none" stroke-width="30" stroke-linecap="round" />
-                  <path class="arc-inner" d="M154 282 C154 232 184 208 220 208 C252 208 268 234 300 234 C332 234 348 208 380 208 C416 208 446 232 446 282 C446 372 386 420 300 420 C214 420 154 372 154 282Z" fill="none" stroke="rgba(201,242,125,.22)" stroke-width="1.5" />
-                  <path class="arc-spark" d="M118 268 C118 202 158 168 204 168 C244 168 262 198 300 198 C338 198 356 168 396 168 C442 168 482 202 482 268 C482 392 404 456 300 456 C196 456 118 392 118 268Z" fill="none" stroke="url(#arcGrad)" stroke-width="16" stroke-linecap="round" />
-                  <circle cx="300" cy="88" r="5" fill="#c9f27d" /><circle cx="525" cy="330" r="4" fill="#8f86e0" />
-                </svg>
-                <span class="sr-only" id="card-action-hint">Select a card to open the enquiry form.</span>
-                <div class="ad-journey" aria-label="Illustrative patient journey">
-                  <div class="float-wrap float-wrap--one"><button class="float-card float-card--one flip-card" type="button" data-form-context="lead" aria-describedby="card-action-hint"><span class="flip-inner"><span class="flip-face flip-front"><span class="float-icon float-icon--lime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></svg></span><span class="float-copy"><small>New lead Notification</small><strong id="enquiry-copy">Clear aligners · Bristol</strong></span></span><span class="flip-face flip-back flip-back--lead"><span class="float-icon float-icon--lime"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16 9" /></svg></span><span class="float-copy"><small>Interest checked</small><strong>Local to the practice</strong></span></span></span></button></div>
-                  <div class="float-wrap float-wrap--two"><button class="float-card float-card--two flip-card" type="button" data-form-context="booked" aria-describedby="card-action-hint"><span class="flip-inner"><span class="flip-face flip-front"><span class="float-icon float-icon--violet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 11h18" /><path d="m9 16 2 2 4-4" /></svg></span><span class="float-copy"><small>Consultation booked</small><strong>Tomorrow, 10:30</strong></span></span><span class="flip-face flip-back flip-back--booked"><span class="float-icon float-icon--violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 5v6h-6" /></svg></span><span class="float-copy"><small>Calendar synced</small><strong>Practice slot held</strong></span></span></span></button></div>
-                  <div class="float-wrap float-wrap--three"><button class="float-card float-card--three flip-card" type="button" data-form-context="deposit" aria-describedby="card-action-hint"><span class="flip-inner"><span class="flip-face flip-front"><span class="float-icon float-icon--mint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9 17h7" /><path d="M9 14h5a2.5 2.5 0 1 0 0-5h-1a2.5 2.5 0 1 1 0 5" /></svg></span><span class="float-copy"><small>Clinic receives deposit</small><strong>££££</strong></span></span><span class="flip-face flip-back flip-back--started"><span class="float-icon float-icon--mint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="m9 9 2 2 4-4" /></svg></span><span class="float-copy"><small>Outcome invoiced</small><strong>Only started cases</strong></span></span></span></button></div>
+            </div>
+            <div class="calendar-hero-panel" id="hero-ad-stage" aria-label="Illustrative clinic diary">
+                <div class="calendar-visual" aria-hidden="true">
+                  <div class="calendar-header">
+                    <div>
+                      <span class="calendar-eyebrow">Illustrative clinic diary</span>
+                      <strong>Enquiries finding a slot</strong>
+                    </div>
+                    <span class="calendar-status"><i></i> Example flow</span>
+                  </div>
+                  <div class="calendar-week">
+                    <span>Mon</span><span>Tue</span><span class="is-today">Wed</span><span>Thu</span><span>Fri</span>
+                  </div>
+                  <div class="ad-cal" id="ad-cal"></div>
+                  <div class="calendar-route">
+                    <span>Patient enquiry</span><i></i><span>Consultation</span><i></i><span>Practice</span>
+                  </div>
+                  <p class="calendar-note">Qualified interest, placed into available practice capacity.</p>
+                  <div class="lead-flow" id="lead-flow" aria-hidden="true">
+                    <div class="lead-flow-heading">
+                      <span>Illustrative enquiry workflow</span>
+                      <small>Example only</small>
+                    </div>
+                    <div class="lead-flow-track">
+                      <div class="flow-stage is-active">
+                        <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8M8 12h5M8 16h3" /></svg></span>
+                        <span class="flow-copy"><strong>Enquiry form</strong><small>Patient shares interest</small></span>
+                        <span class="flow-state">Filling</span>
+                      </div>
+                      <i class="flow-connector"></i>
+                      <div class="flow-stage">
+                        <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14" /><path d="m13 7 5 5-5 5" /><rect x="3" y="4" width="7" height="5" rx="1" /><rect x="3" y="15" width="7" height="5" rx="1" /></svg></span>
+                        <span class="flow-copy"><strong>Passed to clinic</strong><small>Qualified and local</small></span>
+                        <span class="flow-state">Queued</span>
+                      </div>
+                      <i class="flow-connector"></i>
+                      <div class="flow-stage">
+                        <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 11h18M8 15h3" /></svg></span>
+                        <span class="flow-copy"><strong>Appointment booked</strong><small>Into available capacity</small></span>
+                        <span class="flow-state">Next</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
             </div>
           </div>
 
@@ -573,30 +593,6 @@
     </div>
     <div class="shell footer-bottom"><span>© <span id="year">2026</span> Smilyn. All rights reserved.</span><span>For dental professionals only. Not a consumer offer.</span></div>
   </footer>
-
-  <div class="enquiry-modal" id="enquiry-modal" hidden>
-    <div class="enquiry-backdrop" data-close-modal></div>
-    <div class="enquiry-dialog" role="dialog" aria-modal="true" aria-labelledby="enquiry-title" aria-describedby="enquiry-intro">
-      <button class="enquiry-close" type="button" data-close-modal aria-label="Close enquiry form"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-      <p class="enquiry-kicker">Illustrative enquiry · <span id="enquiry-context">New patient enquiries</span></p>
-      <h2 id="enquiry-title">Let's talk about your practice</h2>
-      <p id="enquiry-intro">Pick up the journey where it suits you. Tell us what you'd like to explore and we'll reply within two working days — no ad spend, no retainer, no obligation.</p>
-      <form class="enquiry-form" id="enquiry-form" novalidate>
-        <div class="form-row">
-          <label class="form-field"><span>Your name</span><input type="text" name="name" autocomplete="name" required placeholder="Dr. Alex Morgan" /></label>
-          <label class="form-field"><span>Practice name</span><input type="text" name="practice" autocomplete="organization" required placeholder="Morgan Dental" /></label>
-        </div>
-        <div class="form-row">
-          <label class="form-field"><span>Work email</span><input type="email" name="email" autocomplete="email" required placeholder="you@practice.co.uk" /></label>
-          <label class="form-field"><span>Town or city</span><input type="text" name="location" required placeholder="Bristol" /></label>
-        </div>
-        <label class="consent"><input type="checkbox" name="consent" required /><span>I agree to Smilyn contacting me about a partnership. No patient information included.</span></label>
-        <button class="btn btn--lime btn--full btn--live" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
-        <p class="form-status" id="enquiry-status" role="status" aria-live="polite"></p>
-        <p class="form-fine">We never ask for patient details in this form.</p>
-      </form>
-    </div>
-  </div>
 
   <script src="script.js" defer></script>
 </body>

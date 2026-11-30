@@ -86,8 +86,8 @@
   const adCal = $("#ad-cal");
   const adCount = $("#ad-count");
   if (adStage && enquiryCopy) {
-    const heroArt = adStage;
-    const flipCards = $$(".flip-card", adStage);
+    const heroArt = $(".hero-art");
+    const flipCards = $$(".flip-card", heroArt);
     const enquiries = [
       "Clear aligners · Bristol",
       "Teeth whitening · Manchester",
@@ -96,9 +96,9 @@
       "Retainers · Brighton"
     ];
     const cardsInOrder = [
-      $(".float-card--one", adStage),
-      $(".float-card--two", adStage),
-      $(".float-card--three", adStage)
+      $(".float-card--one", heroArt),
+      $(".float-card--two", heroArt),
+      $(".float-card--three", heroArt)
     ];
     const adSlots = [
       ["9:00", "Clear aligners", "New enquiry"],
@@ -113,7 +113,7 @@
         '<div class="ad-slot"><span class="ad-time">' + s[0] + '</span><span class="ad-open">Open slot</span><span class="ad-fill">' + s[1] + '<small>' + s[2] + '</small></span></div>'
       )).join("");
     }
-    const adSlotEls = $$(".ad-slot", adStage);
+    const adSlotEls = $$(".ad-slot", heroArt);
     const stageGap = 1400;
     const stageStart = 1200;
     let enquiryIndex = 0;
@@ -219,6 +219,89 @@
     } else {
       startEnquiry();
     }
+  }
+
+  /* Illustrative clinic diary: example slots fill once the hero enters. */
+  const calendar = $("#ad-cal");
+  if (calendar) {
+    const diarySlots = [
+      ["9:00", "Clear aligners", "New enquiry"],
+      ["9:30", "Teeth whitening", "Consult booked"],
+      ["10:00", "Composite bonding", "New enquiry"],
+      ["10:30", "Smile makeover", "Consult booked"],
+      ["11:00", "Retainers", "New enquiry"],
+      ["11:30", "Clear aligners", "Consult booked"]
+    ];
+    calendar.innerHTML = diarySlots.map((slot) => (
+      '<div class="ad-slot"><span class="ad-time">' + slot[0] + '</span><span class="ad-open">Open slot</span><span class="ad-fill">' + slot[1] + '<small>' + slot[2] + '</small></span></div>'
+    )).join("");
+    const slots = $$(".ad-slot", calendar);
+    const flowStages = $$(".flow-stage", $("#lead-flow") || document);
+    const flowConnectors = $$(".flow-connector", $("#lead-flow") || document);
+    let diaryTimers = [];
+    let flowTimers = [];
+    let diaryLoop = null;
+    const resetFlow = () => {
+      flowTimers.forEach((timer) => window.clearTimeout(timer));
+      flowTimers = [];
+      flowStages.forEach((stage) => stage.classList.remove("is-active", "is-done"));
+      flowConnectors.forEach((connector) => connector.classList.remove("is-complete"));
+    };
+    const completeFlow = () => {
+      flowStages.forEach((stage, index) => {
+        stage.classList.toggle("is-active", index === flowStages.length - 1);
+        stage.classList.toggle("is-done", index < flowStages.length - 1);
+      });
+      flowConnectors.forEach((connector) => connector.classList.add("is-complete"));
+    };
+    const runFlow = () => {
+      resetFlow();
+      flowStages.forEach((stage, index) => {
+        flowTimers.push(window.setTimeout(() => {
+          flowStages.forEach((other, otherIndex) => {
+            other.classList.toggle("is-active", otherIndex === index);
+            other.classList.toggle("is-done", otherIndex < index);
+          });
+          flowConnectors.forEach((connector, connectorIndex) => {
+            connector.classList.toggle("is-complete", connectorIndex < index);
+          });
+        }, 500 + index * 2200));
+      });
+    };
+    const resetDiary = () => {
+      diaryTimers.forEach((timer) => window.clearTimeout(timer));
+      diaryTimers = [];
+      resetFlow();
+      slots.forEach((slot) => slot.classList.remove("is-filled"));
+    };
+    const runDiary = () => {
+      resetDiary();
+      runFlow();
+      slots.forEach((slot, index) => {
+        diaryTimers.push(window.setTimeout(() => slot.classList.add("is-filled"), 700 + index * 220));
+      });
+    };
+    const startDiary = () => {
+      if (document.hidden || reducedMotion || diaryLoop) return;
+      runDiary();
+      diaryLoop = window.setInterval(runDiary, 9000);
+    };
+    const stopDiary = () => {
+      if (diaryLoop) {
+        window.clearInterval(diaryLoop);
+        diaryLoop = null;
+      }
+      resetDiary();
+    };
+    if (reducedMotion) {
+      slots.forEach((slot) => slot.classList.add("is-filled"));
+      completeFlow();
+    }
+    else startDiary();
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopDiary();
+      else startDiary();
+    });
   }
 
   /* Magnetic CTAs and capped card tilt (max: 3 degrees) */
@@ -487,7 +570,8 @@
 
   /* Hero animated ad is driven by the synchronised hero journey above. */
 
-  /* Hero cards open an animated, accessible enquiry dialog. */
+  /* Retired hero-card enquiry dialog. Kept out of the runtime after the approved diary-only hero change. */
+  if (false) {
   const enquiryModal = $("#enquiry-modal");
   const enquiryDialog = $(".enquiry-dialog", enquiryModal);
   const enquiryForm = $("#enquiry-form");
@@ -586,6 +670,8 @@
     enquiryForm.reset();
   });
   modalRequired.forEach((field) => field.addEventListener("input", () => field.removeAttribute("aria-invalid")));
+
+  }
 
   $("#year").textContent = String(new Date().getFullYear());
 })();

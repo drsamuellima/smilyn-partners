@@ -82,8 +82,8 @@ check(/<html lang="en-GB">/.test(html), "en-GB document language");
 check(/<title>[^<]*Smilyn Partners/.test(html), "Smilyn Partners title");
 check((html.match(/<h1\b/g) || []).length === 1, "exactly one h1");
 check(html.includes("class=\"gradient-text\""), "gradient headline span");
-check(html.includes("class=\"smile-arc\""), "inline SVG smile arc");
-check((html.match(/float-card float-card--/g) || []).length === 3, "three floating hero cards");
+check(html.includes('class="calendar-hero-panel"'), "illustrative clinic diary hero panel");
+check(html.includes('id="ad-cal"') && html.includes("Illustrative clinic diary"), "clinic diary calendar visual");
 check(/mailto:[^"']+@[^"']+/.test(html), "contact mailto link");
 absent(html, /<img\b/i, "no image tags");
 absent(all, /unsplash|pexels|shutterstock|istock/i, "no stock imagery");
@@ -159,61 +159,31 @@ check((html.match(/class="compare-row/g) || []).length >= 5, "five or more compa
 absent(html, /competitor\s*(name|callout)|vs\.?\s*(Smile|Implant)/i, "no named competitor attacks");
 
 /* --- Hero animation safeguards --- */
-check(html.includes('class="arc-spark"'), "travelling arc highlight present");
-check(html.includes('class="arc-journey"'), "smile-logo journey fill path present");
-check(html.includes('class="arc-head"'), "travelling journey head present");
-check(html.includes('id="enquiry-copy"'), "rotating lead copy element present");
-check(html.includes("New lead Notification"), "rotating lead uses New lead Notification label");
-absent(html, /Example enquiry|New inquiry|class="lead-link"|class="flow-links"/i, "old labels and straight connector removed");
-check((html.match(/class="float-wrap float-wrap--/g) || []).length === 3, "three staggered float-card wrappers");
-check((html.match(/class="float-card float-card--\w+ flip-card"/g) || []).length === 3, "three flipping hero cards");
-check((html.match(/class="flip-face flip-back /g) || []).length === 3, "each card has a distinct back face");
-check(css.includes(".flip-front { background: rgba(13, 31, 26, .86); }"), "hero card fronts have a strong readable surface");
-check(css.includes(".arc-spark") && css.includes(".float-wrap"), "arc spark and float wrappers styled");
-check(css.includes(".arc-journey") && css.includes("stroke-dashoffset: 1150") && css.includes("stroke-dashoffset: 700"), "smile-logo fill stages styled");
-check(css.includes(".arc-head") && css.includes("stroke-dasharray: 26 1574") && css.includes("stroke-dashoffset: 508"), "travelling journey head styled");
-check(css.includes("rotateY(180deg) scale(1.04)"), "flip has obvious emphasis");
-check(css.includes("0 0 0 7px rgba(201, 242, 125, .08)"), "linked cards use a double glow");
-check(css.includes(".flip-inner") && css.includes(".flip-card.is-flipped .flip-inner"), "flip transform styled");
-check(css.includes(".is-linked"), "linked-card glow styled");
-check(css.includes(".is-swapping"), "lead swap fade state styled");
-check(css.includes(".arc-spark { display: none; }"), "reduced motion hides the arc spark");
-check(css.includes(".arc-journey { display: none; }"), "reduced motion hides the smile-logo fill");
-check(css.includes(".arc-head { display: none; }"), "reduced motion hides the journey head");
-check(css.includes(".float-wrap { animation: none; opacity: 1; transform: none; }"), "reduced motion shows float cards statically");
-check(css.includes(".flip-inner { transform: none; transition: none; }"), "reduced motion disables card flipping");
-check(js.includes("enquiries") && js.includes("setInterval") && js.includes("clearInterval"), "lead notification rotation wired");
-check(js.includes("flip-card") && js.includes("is-flipped") && js.includes("dataset.journey"), "flip and smile-logo fill sequence wired");
-check(js.includes("setTimeout") && js.includes("clearTimeout"), "journey sequence uses cancellable timers");
-check(js.includes("setInterval(runJourney, 9000)"), "journey holds longer between cycles");
-check(js.includes("pointerenter") && js.includes("focusin") && js.includes("document.hidden"), "hero sequence pauses on pointer, focus and hidden tab");
-check(js.includes("stageStart + index * stageGap") && js.includes("heroArt.dataset.journey = String(index + 1)"), "arc offset and card flip share one timeline beat");
+absent(html, /float-card|float-wrap|smile-arc|arc-journey|arc-head|New lead Notification|Interest checked|Calendar synced|Outcome invoiced/i, "retired hero journey removed");
+check(css.includes(".calendar-hero-panel"), "clinic diary panel styled");
+check(css.includes(".calendar-visual .ad-slot"), "clinic diary slots styled");
+check(css.includes("animation: drawLine 1s"), "clinic diary route animates");
+check(html.includes('id="lead-flow"') && html.includes("Passed to clinic") && html.includes("Appointment booked"), "illustrative enquiry workflow present");
+check(css.includes(".flow-stage.is-active") && css.includes(".flow-stage.is-done"), "illustrative workflow states styled");
+check(js.includes("diarySlots") && js.includes("is-filled"), "clinic diary slot sequence wired");
+check(js.includes("runFlow") && js.includes("completeFlow"), "illustrative workflow sequence wired");
+check(js.includes("setInterval(runDiary, 9000)") && js.includes("visibilitychange"), "clinic diary loop pauses when hidden");
+check(css.includes(".calendar-hero-panel") && css.includes(".calendar-visual"), "clinic diary has a dedicated visual system");
 
-/* --- Hero card enquiry dialog safeguards --- */
-check(html.includes('id="enquiry-modal"') && html.includes('role="dialog"') && html.includes('aria-modal="true"'), "accessible enquiry dialog present");
-check(html.includes('data-form-context="lead"') && html.includes('data-form-context="booked"') && html.includes('data-form-context="deposit"'), "all three cards open the dialog with context");
-check(html.includes("Clinic receives deposit") && html.includes("<strong>££££</strong>"), "deposit card uses an illustrative placeholder");
-check((html.match(/class="float-icon float-icon--\w+"><svg/g) || []).length >= 6, "card icons are inline SVG, not glyphs");
-check((html.match(/aria-describedby="card-action-hint"/g) || []).length === 3, "hero cards describe the form action");
-check(html.includes('class="sr-only" id="card-action-hint"'), "visually hidden card action hint present");
-check((html.match(/class="flip-inner"/g) || []).length === 3, "card names come from their visible text");
-check(js.includes("openEnquiry") && js.includes("closeEnquiry") && js.includes("dialogFocusables"), "dialog open/close and focus trap wired");
-check(js.includes('event.key === "Escape"') && js.includes("restore"), "dialog closes on Escape and restores focus");
-check(js.includes("pauseHeroJourney") && js.includes("resumeHeroJourney"), "dialog pauses and resumes the hero journey");
-check(css.includes(".enquiry-modal.is-open .enquiry-dialog") && css.includes("transform: translateY(18px) scale(.97)"), "dialog animates with transform and opacity");
-check(css.includes("body.modal-open"), "dialog locks body scroll");
-check(css.includes(".enquiry-dialog { transform: none; }"), "reduced motion shows the dialog without motion");
+/* --- Retired hero interaction safeguards --- */
+absent(html, /enquiry-modal|enquiry-dialog|data-form-context|card-action-hint/i, "retired hero enquiry dialog removed");
+check(html.includes('id="apply-form"'), "application form remains the primary enquiry path");
 
 /* --- CSS invariants --- */
 check(css.includes(".gradient-text"), "gradient text style present");
-check(css.includes(".smile-arc"), "smile arc style present");
-check(css.includes(".float-card"), "floating card style present");
+check(css.includes(".calendar-hero-panel"), "clinic diary panel style present");
+check(css.includes(".calendar-visual"), "clinic diary visual style present");
 check(css.includes(".calc-result"), "lime-to-mint calculator panel present");
 check(css.includes(".reveal.is-visible"), "reveal state present");
 check(css.includes("@media (max-width: 1080px)"), "tablet breakpoint");
 check(css.includes("@media (max-width: 720px)"), "mobile breakpoint");
 check(css.includes("@media (prefers-reduced-motion: reduce)"), "reduced-motion support");
-check(css.includes("backdrop-filter: blur"), "frosted floating cards");
+check(css.includes("backdrop-filter: blur"), "frosted calendar panel");
 check(css.includes(".scroll-progress"), "scroll progress hairline present");
 check(css.includes(".strip-track"), "marquee track present");
 check(css.includes("animation: marquee 32s linear infinite"), "linear marquee loop");
